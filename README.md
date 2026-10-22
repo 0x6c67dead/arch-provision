@@ -36,7 +36,7 @@ arch-provision/
 │       ├── virt/       # docker, qemu/libvirt, zerotier, ufw + grupos do usuário
 │       ├── security/   # ferramentas de pentest/análise
 │       ├── apps/       # navegador, editores, mídia, escritório
-│       ├── dotfiles/   # hyprland.conf, kitty, wallpapers, .bashrc, .gitconfig
+│       ├── dotfiles/   # hyprland.conf, kitty, waybar, wallpapers, .bashrc, .gitconfig, .tmux.conf
 │       └── nvim/       # clona o repo nvim-config em ~/.config/nvim
 └── docs/
     ├── MAPEAMENTO.md         # inventário completo da máquina

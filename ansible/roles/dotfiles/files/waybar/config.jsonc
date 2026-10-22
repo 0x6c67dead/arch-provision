@@ -1,0 +1,50 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+    "spacing": 4,
+    "modules-left": ["hyprland/workspaces"],
+    "modules-center": ["hyprland/window"],
+    "modules-right": [ "wireplumber", "backlight", "network", "memory", "battery", "clock", "tray"],
+
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "on-click": "activate"
+    },
+    "wireplumber": {
+        "format": "{icon} {volume}%",
+        "format-muted": " Mudo",
+        "format-icons": ["", "", ""],
+        "on-click": "pavucontrol"
+    },
+    "backlight": {
+        "format": " {percent}%"
+    },
+    "network": {
+        // Formato: ícone "nome" (ip)
+        "format-wifi": "  \"{essid}\" ({ipaddr})",
+        "format-ethernet": "  {ipaddr}",
+        "format-disconnected": "⚠ Desconectado",
+        "tooltip-format": "{ifname} via {gwaddr} ",
+        "interval": 5
+    },
+    "memory": {
+        "interval": 5,
+        "format": " {percentage}%",
+        "tooltip-format": "Memória: {used:0.1f}G de {total:0.1f}G utilizada"
+    },
+    "battery": {
+        "states": {
+            "warning": 50,
+            "critical": 20
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "⚡ {capacity}%",
+        "format-plugged": " {capacity}%",
+        "format-icons": ["", "", "", "", ""]
+    },
+    "clock": {
+	    "format": " {:%H:%M | %d/%m/%Y}",
+	    "tooltip-format": "{:%Y-%m-%d %H:%M}"
+	}
+}

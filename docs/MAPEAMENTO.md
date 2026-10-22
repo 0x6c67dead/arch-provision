@@ -38,9 +38,16 @@ Login **manual**: sddm está instalado mas desabilitado; entra-se pelo TTY e rod
 | Hyprland | ✅ `hyprland.conf` | role dotfiles |
 | hyprpaper | sem config (wallpaper via `hyprctl` no exec-once) | — |
 | kitty | ✅ `kitty.conf` + `current-theme.conf` | role dotfiles |
-| waybar / wofi / dunst | ❌ usam default | — |
+| waybar | ✅ `config.jsonc` + `style.css` (workspaces, ícones, bateria colorida) | role dotfiles → `~/.config/waybar` |
+| tmux | ✅ `.tmux.conf` (prefixo C-a, splits vim, modo vi, mouse) | role dotfiles |
+| wofi / dunst | ❌ usam default | — |
 | Wallpapers | ✅ 7 PNGs (o `1351305.png` é o da sessão) | role dotfiles → `~/Imagens/Wallpapers` |
 | Cursor | Bibata-Modern-Classic 24 (`hyprctl setcursor`) | via pacote AUR |
+
+> **Nota waybar (2026-10-22):** a config custom vivia em `/etc/xdg/waybar/` (caminho
+> global, sujeito a ser sobrescrito por atualização do pacote). Foi migrada para
+> `~/.config/waybar/` na máquina de referência e é essa cópia que o provisionamento
+> instala. Os arquivos antigos em `/etc/xdg/waybar/` ficaram lá (inofensivos).
 
 Destaques da hyprland.conf: layout `master`, gaps 4/5, sem animação/blur/sombra,
 teclado ABNT2, gestos de 3 dedos, prints com grim+slurp+wl-copy, regras para

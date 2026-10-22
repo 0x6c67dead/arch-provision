@@ -1,0 +1,64 @@
+* {
+    font-family: "JetBrainsMono Nerd Font", Roboto, sans-serif;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: rgba(20, 20, 20, 0.8); /* Fundo escuro levemente transparente */
+    color: #ffffff;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    color: #ffffff;
+}
+
+#workspaces button.active {
+    background-color: #64727D;
+    border-bottom: 3px solid #ffffff;
+}
+
+#wireplumber, #backlight, #network, #battery, #clock, #tray {
+    padding: 0 8px;
+    margin: 0 ;
+}
+
+/* Cores sutis para os módulos */
+#wireplumber { color: #f1c40f; }
+#backlight { color: #90b1b1; }
+#network { color: #2980b9; }
+#memory { color: #9b59b6; }
+
+/* Cor padrão da bateria (acima de 50%) */
+#battery {
+    background-color: transparent;
+    color: #ffffff;
+}
+
+/* Quando estiver abaixo de 50% (Estado Warning) */
+#battery.warning:not(.charging) {
+    color: #f1c40f; /* Amarelo */
+}
+
+/* Quando estiver abaixo de 20% (Estado Critical) */
+#battery.critical:not(.charging) {
+    color: #f53c3c; /* Vermelho */
+}
+
+/* Opcional: Efeito de piscar quando estiver crítico */
+#battery.critical:not(.charging) {
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+/* Quando estiver carregando, volta para o verde ou cor padrão */
+#battery.charging, #battery.plugged {
+    color: #2ecc71; /* Verde */
+}
+
+

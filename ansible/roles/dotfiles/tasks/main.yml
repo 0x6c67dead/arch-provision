@@ -1,7 +1,7 @@
 ---
 # Deploy das configs pessoais. Origem: roles/dotfiles/files/ (copiadas da
 # máquina de referência — atualize com `make snapshot`).
-# waybar, wofi e dunst usam configuração DEFAULT (nada a versionar).
+# wofi e dunst usam configuração DEFAULT (nada a versionar).
 
 - name: Cria diretórios de destino
   ansible.builtin.file:
@@ -13,6 +13,7 @@
   loop:
     - '/home/{{ provision_user }}/.config/hypr'
     - '/home/{{ provision_user }}/.config/kitty'
+    - '/home/{{ provision_user }}/.config/waybar'
     - '/home/{{ provision_user }}/Imagens/Wallpapers'
 
 - name: Copia configs
@@ -27,8 +28,11 @@
     - { src: hypr/hyprland.conf,  dest: '/home/{{ provision_user }}/.config/hypr/hyprland.conf' }
     - { src: kitty/kitty.conf,    dest: '/home/{{ provision_user }}/.config/kitty/kitty.conf' }
     - { src: kitty/current-theme.conf, dest: '/home/{{ provision_user }}/.config/kitty/current-theme.conf' }
+    - { src: waybar/config.jsonc, dest: '/home/{{ provision_user }}/.config/waybar/config.jsonc' }
+    - { src: waybar/style.css,    dest: '/home/{{ provision_user }}/.config/waybar/style.css' }
     - { src: home/bashrc,         dest: '/home/{{ provision_user }}/.bashrc' }
     - { src: home/gitconfig,      dest: '/home/{{ provision_user }}/.gitconfig' }
+    - { src: home/tmux.conf,      dest: '/home/{{ provision_user }}/.tmux.conf' }
 
 - name: Copia wallpapers (referenciados pela hyprland.conf)
   ansible.builtin.copy:
