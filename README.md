@@ -37,7 +37,7 @@ arch-provision/
 │       ├── security/   # ferramentas de pentest/análise
 │       ├── apps/       # navegador, editores, mídia, escritório
 │       ├── dotfiles/   # hyprland.conf, kitty, waybar, wallpapers, .bashrc, .gitconfig, .tmux.conf
-│       ├── ssh/        # ~/.ssh/config (aliases GitHub/servidores) + chave inicial git_pessoal
+│       ├── ssh/        # ~/.ssh/config (só alias pessoal do GitHub) + chave inicial git_pessoal
 │       └── nvim/       # clona o repo nvim-config em ~/.config/nvim
 └── docs/
     ├── MAPEAMENTO.md         # inventário completo da máquina

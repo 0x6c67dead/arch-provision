@@ -15,8 +15,9 @@ Ordem completa para uma máquina nova ou recém-formatada. O provisionamento
 
 > **Dica de ordem:** se for restaurar o `~/.ssh` do backup, faça ANTES do
 > `make provision` — assim a role `ssh` encontra a `git_pessoal` existente e
-> não gera chave nova. (Se restaurar depois, também funciona: a chave nova
-> gerada só será substituída pela antiga do backup.)
+> não gera chave nova. O config do repo traz apenas o alias pessoal do
+> GitHub; os aliases de trabalho/servidores voltam pelo backup do `~/.ssh`
+> (ou são recriados na hora, caso a caso).
 
 ## 1. Instalar o Arch base
 

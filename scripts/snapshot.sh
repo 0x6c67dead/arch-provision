@@ -28,9 +28,9 @@ cp "$home/.bashrc"                                  "$files/home/bashrc"
 cp "$home/.gitconfig"                               "$files/home/gitconfig"
 cp "$home/.tmux.conf"                               "$files/home/tmux.conf"
 
-# ~/.ssh: SOMENTE o config (aliases). Chaves privadas nunca entram no repo.
-ssh_role="$root/ansible/roles/ssh/files"
-[ -f "$home/.ssh/config" ] && cp "$home/.ssh/config" "$ssh_role/ssh_config"
+# ~/.ssh: o snapshot NÃO sobrescreve o ssh_config do repo. Ele é mantido à
+# mão com APENAS o alias pessoal do GitHub — o config vivo da máquina tem
+# aliases de trabalho/servidores que não vão para o repo.
 
 echo "Snapshot concluído. Revise com 'git diff' (dentro de $root) e commite."
 echo "DICA: se instalou pacotes novos, edite ansible/group_vars/all.yml também."

@@ -88,16 +88,18 @@ fastfetch, glow, htop, tmux, fzf, fd, ripgrep.
 
 ## SSH e contas Git
 
-`~/.ssh/config` versionado (role `ssh`) com os aliases:
+O `~/.ssh/config` **versionado** (role `ssh`) contém **apenas o acesso pessoal**:
+alias `github.com` → chave `git_pessoal` (a que a role gera numa máquina nova).
 
-- `github.com` → chave **`git_pessoal`** (conta pessoal — é a que a role gera numa máquina nova)
-- `git-fh`, `git-mel`, `git-abelardo`, `git-breshop` → chaves separadas para contas GitHub de trabalho
-- `ssh.dev.azure.com` → `server_fh_portalpdv_dev` (Azure DevOps)
+Os aliases de trabalho (`git-fh`, `git-mel`, `git-abelardo`, `git-breshop`),
+Azure e servidores existem só no config da máquina local — decisão 2026-10-22:
+recriar manualmente em cada caso de uso, sem entrar no repo. Na prática isso
+significa: num restore, os aliases voltam pelo backup do `~/.ssh` (ou são
+redigitados quando precisar do acesso).
 
-Há ainda ~15 chaves privadas (servidores, homelab, AWS lab, etc.). **Chaves privadas
-nunca entram neste repo** — são item de backup obrigatório (ver RESTORE.md). O
-provisionamento garante: diretório com permissão certa, config deployado e a chave
-`git_pessoal` gerada *somente* se não existir.
+Há ainda ~15 chaves privadas na máquina (servidores, homelab, AWS lab).
+**Chaves privadas nunca entram neste repo** — item de backup obrigatório
+(ver RESTORE.md).
 
 ## AUR (explícitos)
 

@@ -1,7 +1,9 @@
 ---
 # SSH para Git/GitHub:
-#  - ~/.ssh/config versionado (aliases das contas GitHub + servidores)
-#  - chave INICIAL ed25519 para o github.com (git_pessoal, o alias padrão)
+#  - ~/.ssh/config versionado com APENAS o alias pessoal (github.com ->
+#    git_pessoal); aliases de trabalho/servidores são recriados à mão quando
+#    necessário e não pertencem ao repo
+#  - chave INICIAL ed25519 para o github.com (git_pessoal)
 #
 # CHAVES PRIVADAS NUNCA ENTRAM NO REPO. A geração é idempotente: se
 # git_pessoal já existir (ex.: backup de ~/.ssh restaurado antes do
@@ -15,7 +17,7 @@
     group: '{{ provision_user }}'
     mode: '0700'
 
-- name: Deploy do ~/.ssh/config (aliases GitHub/servidores)
+- name: Deploy do ~/.ssh/config (alias pessoal do GitHub)
   ansible.builtin.copy:
     src: ssh_config
     dest: '/home/{{ provision_user }}/.ssh/config'
