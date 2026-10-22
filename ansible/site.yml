@@ -15,4 +15,5 @@
     - { role: security,  tags: [security] }
     - { role: apps,      tags: [apps] }
     - { role: dotfiles,  tags: [dotfiles] }
+    - { role: ssh,       tags: [ssh] }
     - { role: nvim,      tags: [nvim] }

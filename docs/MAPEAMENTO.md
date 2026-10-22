@@ -62,7 +62,7 @@ Super+F firefox, Super+A Anytype (AppImage).
 | Rust | 1.96.1 | pacman *(hoje é dependência; playbook instala explícito)* |
 | Go | 1.26.4 | pacman *(idem)* |
 | Node | 22.23.3 | **nvm** (pacote oficial `nvm`, versão do node é manual) |
-| Node (sistema) | 20 LTS | nodejs-lts-iron + npm |
+| Node (sistema) | 20 LTS | nodejs-lts-iron + npm — **mantido por decisão**, convive com o nvm |
 | Python | 3.14.6 | pacman (base) |
 | Java | OpenJDK 26 | via maven/jdk-openjdk |
 | Lua/LuaJIT, make, cmake, nasm | — | pacman |
@@ -86,6 +86,19 @@ obs-studio (+ v4l2loopback), libreoffice-fresh, zathura+pdf-mupdf, mpv,
 prismlauncher (Minecraft), gamescope, OpenRGB, piper, gnome-keyring+seahorse,
 fastfetch, glow, htop, tmux, fzf, fd, ripgrep.
 
+## SSH e contas Git
+
+`~/.ssh/config` versionado (role `ssh`) com os aliases:
+
+- `github.com` → chave **`git_pessoal`** (conta pessoal — é a que a role gera numa máquina nova)
+- `git-fh`, `git-mel`, `git-abelardo`, `git-breshop` → chaves separadas para contas GitHub de trabalho
+- `ssh.dev.azure.com` → `server_fh_portalpdv_dev` (Azure DevOps)
+
+Há ainda ~15 chaves privadas (servidores, homelab, AWS lab, etc.). **Chaves privadas
+nunca entram neste repo** — são item de backup obrigatório (ver RESTORE.md). O
+provisionamento garante: diretório com permissão certa, config deployado e a chave
+`git_pessoal` gerada *somente* se não existir.
+
 ## AUR (explícitos)
 
 antigravity, bibata-cursor-theme, burpsuite, claude-code, dirb, ghidra-git,
@@ -102,10 +115,10 @@ bootstrap). Variantes `-debug` e `python-clickgen` são dependências — ignora
 5. Perfil/credenciais de navegadores, chaves SSH/GPG, imagens e volumes Docker,
    VMs em `/var/lib/libvirt/images`, rede do ZeroTier
 
-## Sujeiras encontradas (candidatas a limpeza)
+## Sujeiras encontradas — decisão (2026-10-22): FORA do provisionamento
 
-- `swww-debug` instalado mas o wallpaper usa hyprpaper (swww não é usado)
-- `linux-firmware-nvidia` sem nenhuma NVIDIA no sistema
-- grupo `ollama` no usuário sem ollama instalado
-- `~/.config/figma-linux` órfã (app desinstalado)
-- `nodejs-lts-iron` (20) do sistema convive com node 22 do nvm — decidir se fica
+Fora das listas de propósito, por não serem usados: `swww-debug` (wallpaper é
+hyprpaper), `linux-firmware-nvidia` (não há NVIDIA), grupo `ollama` órfão,
+config `figma-linux` de app desinstalado. Limpar na máquina de referência quando
+quiser — não afeta o restore. O node 20 do sistema convive com o nvm **por
+decisão do dono**.

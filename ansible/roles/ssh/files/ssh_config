@@ -1,0 +1,31 @@
+Host github.com
+	Hostname github.com
+	User git
+	IdentityFile ~/.ssh/git_pessoal
+
+Host git-fh
+	Hostname github.com
+	User git
+	IdentityFile ~/.ssh/git_fh
+
+
+Host git-mel
+	Hostname github.com
+	User git
+	IdentityFile ~/.ssh/git_mel
+
+Host git-abelardo
+	Hostname github.com
+	User git
+	IdentityFile ~/.ssh/git_abelardo
+
+Host git-breshop
+	Hostname github.com
+	User git
+	IdentityFile ~/.ssh/git_breshop
+
+Host ssh.dev.azure.com
+	Hostname ssh.dev.azure.com
+	User git
+	IdentityFile ~/.ssh/server_fh_portalpdv_dev
+	IdentitiesOnly yes

@@ -1,0 +1,45 @@
+---
+# SSH para Git/GitHub:
+#  - ~/.ssh/config versionado (aliases das contas GitHub + servidores)
+#  - chave INICIAL ed25519 para o github.com (git_pessoal, o alias padrão)
+#
+# CHAVES PRIVADAS NUNCA ENTRAM NO REPO. A geração é idempotente: se
+# git_pessoal já existir (ex.: backup de ~/.ssh restaurado antes do
+# provision), nada é gerado nem alterado.
+
+- name: Diretório ~/.ssh com permissão correta
+  ansible.builtin.file:
+    path: '/home/{{ provision_user }}/.ssh'
+    state: directory
+    owner: '{{ provision_user }}'
+    group: '{{ provision_user }}'
+    mode: '0700'
+
+- name: Deploy do ~/.ssh/config (aliases GitHub/servidores)
+  ansible.builtin.copy:
+    src: ssh_config
+    dest: '/home/{{ provision_user }}/.ssh/config'
+    owner: '{{ provision_user }}'
+    group: '{{ provision_user }}'
+    mode: '0600'
+    backup: true
+
+- name: Chave pessoal do GitHub (só gera se não existir)
+  become_user: '{{ provision_user }}'
+  ansible.builtin.openssh_keypair:
+    path: '/home/{{ provision_user }}/.ssh/{{ ssh_github_key }}'
+    type: ed25519
+    comment: '{{ provision_user }}@arch-provision'
+    mode: '0600'
+
+- name: Lê a chave pública
+  become_user: '{{ provision_user }}'
+  ansible.builtin.command: cat '/home/{{ provision_user }}/.ssh/{{ ssh_github_key }}.pub'
+  register: ssh_github_pub
+  changed_when: false
+
+- name: Lembrete de cadastro (só necessário se a chave for nova)
+  ansible.builtin.debug:
+    msg: >-
+      Se esta máquina é nova: gh ssh-key add ~/.ssh/{{ ssh_github_key }}.pub -t "arch"
+      (ou cole em github.com/settings/keys). Chave: {{ ssh_github_pub.stdout }}

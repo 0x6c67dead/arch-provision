@@ -10,6 +10,9 @@ keymap: br-abnt2
 
 nvim_repo: https://github.com/0x6c67dead/nvim-config.git
 
+# Nome da chave SSH pessoal usada no alias padrão `github.com` do ~/.ssh/config
+ssh_github_key: git_pessoal
+
 # Sistema: kernel, boot, rede e utilitários de terminal
 pkgs_base:
   - base

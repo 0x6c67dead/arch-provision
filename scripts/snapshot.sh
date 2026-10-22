@@ -28,5 +28,9 @@ cp "$home/.bashrc"                                  "$files/home/bashrc"
 cp "$home/.gitconfig"                               "$files/home/gitconfig"
 cp "$home/.tmux.conf"                               "$files/home/tmux.conf"
 
+# ~/.ssh: SOMENTE o config (aliases). Chaves privadas nunca entram no repo.
+ssh_role="$root/ansible/roles/ssh/files"
+[ -f "$home/.ssh/config" ] && cp "$home/.ssh/config" "$ssh_role/ssh_config"
+
 echo "Snapshot concluído. Revise com 'git diff' (dentro de $root) e commite."
 echo "DICA: se instalou pacotes novos, edite ansible/group_vars/all.yml também."

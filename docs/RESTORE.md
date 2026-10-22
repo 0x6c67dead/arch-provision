@@ -5,12 +5,18 @@ Ordem completa para uma máquina nova ou recém-formatada. O provisionamento
 
 ## 0. Antes de apagar (backup)
 
-- [ ] `/home` inteiro (ou no mínimo: `~/.ssh`, `~/.gnupg`, `~/Imagens`, `~/Downloads`
-      (tem o AppImage do Anytype), `~/.kimi-code`, perfis de firefox/chromium)
+- [ ] `/home` inteiro (ou no mínimo: `~/.ssh` **— chaves privadas não têm repo!**,
+      `~/.gnupg`, `~/Imagens`, `~/Downloads` (tem o AppImage do Anytype),
+      `~/.kimi-code`, perfis de firefox/chromium)
 - [ ] Imagens/volumes docker que importa: `docker save` / volumes
 - [ ] VMs libvirt: `/var/lib/libvirt/images`
 - [ ] ID da rede ZeroTier (e autorizar o novo nó no painel)
 - [ ] Exportar basecodes/2FA se usar (gnome-keyring/seahorse)
+
+> **Dica de ordem:** se for restaurar o `~/.ssh` do backup, faça ANTES do
+> `make provision` — assim a role `ssh` encontra a `git_pessoal` existente e
+> não gera chave nova. (Se restaurar depois, também funciona: a chave nova
+> gerada só será substituída pela antiga do backup.)
 
 ## 1. Instalar o Arch base
 
@@ -43,7 +49,9 @@ make aur           # pacotes do AUR
 
 1. **Reboot** e login no TTY → rodar `Hyprland` (sddm fica desabilitado por padrão)
 2. **Node via nvm:** `nvm install 22 && nvm alias default 22`
-3. **GitHub:** `gh auth login` (e trocar remote do nvim-config para SSH se quiser)
+3. **GitHub:** `gh auth login` (e trocar remote do nvim-config para SSH se quiser).
+   Se a chave `git_pessoal` for nova (sem backup de ~/.ssh), cadastre:
+   `gh ssh-key add ~/.ssh/git_pessoal.pub -t "arch"`
 4. **Anytype:** baixar AppImage para `~/Downloads/` + copiar o `.desktop` do backup
    para `~/.local/share/applications/`
 5. **kimi-code:** restaurar `~/.kimi-code` do backup
