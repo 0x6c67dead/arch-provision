@@ -17,6 +17,26 @@ check "locale pt_BR.UTF-8"                    "grep -q '^LANG=pt_BR.UTF-8' /etc/
 check "keymap br-abnt2 no console"            "grep -q '^KEYMAP=br-abnt2' /etc/vconsole.conf"
 check "timezone America/Recife"               "[ \"\$(readlink /etc/localtime)\" = /usr/share/zoneinfo/America/Recife ]"
 
+echo "== GPU =="
+gpu=$(lspci -mm -nn 2>/dev/null | grep -Ei 'vga|3d controller|display' | head -1)
+if [ -n "$gpu" ]; then
+    ok "GPU detectada: $(echo "$gpu" | cut -c1-70)"
+else
+    erro "nenhuma GPU detectada via lspci"
+fi
+if echo "$gpu" | grep -qi 'amd|radeon'; then
+    check "módulo amdgpu carregado"     "lsmod | grep -q '^amdgpu'"
+    check "vulkan-radeon (RADV) instalado" "pacman -Q vulkan-radeon"
+    check "lib32-vulkan-radeon instalado"  "pacman -Q lib32-vulkan-radeon"
+elif echo "$gpu" | grep -qi 'nvidia|geforce|quadro'; then
+    check "módulo nouveau ou nvidia carregado" "lsmod | grep -qE '^(nouveau|nvidia)'"
+    if echo "$gpu" | grep -qiE 'GT ?[67][0-9]{2}|GTX ?[4567][0-9]{2}'; then
+        echo "  INFO  NVIDIA legada (Fermi/Kepler, ex. GT 730): esperado nouveau; o driver atual da NVIDIA não suporta"
+    fi
+else
+    echo "  INFO  GPU não-AMD/NVIDIA (VM/Intel): apenas mesa é esperado"
+fi
+
 echo "== Serviços =="
 for s in docker libvirtd bluetooth NetworkManager zerotier-one; do
     check "$s habilitado" "systemctl is-enabled $s"

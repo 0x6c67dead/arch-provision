@@ -1,9 +1,67 @@
 ---
-# APU AMD Barcelo (Ryzen 7 5825U): driver amdgpu já vem no kernel;
-# aqui entram userspace mesa + RADV (Vulkan) e lib32 para jogos/Steam.
-# Requer [multilib], habilitado na role base.
+# GPU adaptativa: detecta o hardware pelo lspci e instala a stack certa.
+#
+#   AMD      -> mesa + Vulkan RADV (+ lib32 p/ jogos)  [máquina principal]
+#   NVIDIA   -> mesa (nouveau) por padrão. O driver proprietário ATUAL só
+#               serve para placas modernas; geração Fermi/Kepler (GT/GTX
+#               4xx-7xx, ex.: a GT 730 do home lab) NÃO é suportada por ele
+#               -- nesse caso ficamos no nouveau e a alternativa é o legacy
+#               470xx do AUR (decisão manual, ver msg do playbook)
+#   Intel/VM -> mesa apenas
 
-- name: Instala stack gráfica AMD (mesa + Vulkan RADV)
+- name: Detecta o hardware de vídeo (lspci)
+  ansible.builtin.command: lspci -mm -nn
+  changed_when: false
+  register: gpu_lspci
+
+- name: Classifica a GPU
+  ansible.builtin.set_fact:
+    gpu_vendor: "{{ 'amd' if gpu_lspci.stdout is search('(?i)amd|radeon')
+                    else 'nvidia' if gpu_lspci.stdout is search('(?i)nvidia|geforce|quadro')
+                    else 'intel' if gpu_lspci.stdout is search('(?i)intel')
+                    else 'vm' if gpu_lspci.stdout is search('(?i)virtio|qxl|qemu|vmware|virtual')
+                    else 'desconhecida' }}"
+
+- name: "Detecta NVIDIA legada (Fermi/Kepler — GT/GTX 4xx-7xx, Quadro K)"
+  ansible.builtin.set_fact:
+    gpu_nvidia_legacy: "{{ gpu_lspci.stdout is search('(?i)G[TR]X? ?[4567][0-9]{2}|Quadro ?[K4-6]') }}"
+  when: gpu_vendor == 'nvidia'
+
+- name: O que foi detectado
+  ansible.builtin.debug:
+    msg: >-
+      GPU: {{ gpu_vendor }}{% if gpu_vendor == 'nvidia' %}{% if gpu_nvidia_legacy | default(false) %}
+      (geração legada Fermi/Kepler -> nouveau){% else %} (moderna){% endif %}{% endif %}
+
+- name: AMD — mesa + Vulkan RADV (com lib32 p/ jogos)
   community.general.pacman:
-    name: '{{ pkgs_gpu }}'
+    name: '{{ pkgs_gpu_amd }}'
     state: present
+  when: gpu_vendor == 'amd'
+
+- name: NVIDIA moderna com proprietário habilitado — nvidia + utils + lib32
+  community.general.pacman:
+    name: '{{ pkgs_gpu_nvidia_proprietario }}'
+    state: present
+  when:
+    - gpu_vendor == 'nvidia'
+    - gpu_nvidia_proprietario | bool
+    - not gpu_nvidia_legacy | default(false)
+
+- name: Bloqueia driver proprietário atual em placa legada (evita tela preta)
+  ansible.builtin.fail:
+    msg: >-
+      Esta GPU NVIDIA é geração Fermi/Kepler (ex.: GT 730): o driver
+      proprietário ATUAL não a suporta e instalá-lo quebraria o vídeo.
+      Opções: deixe gpu_nvidia_proprietario: false (nouveau via mesa, padrão)
+      ou instale manualmente o legacy nvidia-470xx-dkms do AUR.
+  when:
+    - gpu_vendor == 'nvidia'
+    - gpu_nvidia_proprietario | bool
+    - gpu_nvidia_legacy | default(false)
+
+- name: NVIDIA / Intel / VM — mesa (nouveau para NVIDIA já vem no kernel)
+  community.general.pacman:
+    name: '{{ pkgs_gpu_base }}'
+    state: present
+  when: gpu_vendor != 'amd'

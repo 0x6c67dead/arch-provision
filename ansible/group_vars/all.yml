@@ -30,6 +30,7 @@ pkgs_base:
   - wget
   - github-cli
   - pacman-contrib
+  - pciutils       # lspci, usado pela role gpu
   - networkmanager
 
 pkgs_cli:
@@ -52,11 +53,25 @@ pkgs_cli:
   - openbsd-netcat
   - speedtest-cli
 
-# GPU: APU AMD Barcelo (Ryzen 7 5825U) — driver amdgpu em kernel
-pkgs_gpu:
+# GPU adaptativa: a role detecta o hardware (lspci) e escolhe a lista.
+#   AMD (máquina principal, APU Barcelo)  -> pkgs_gpu_amd
+#   NVIDIA moderna                         -> pkgs_gpu_base + (opcional) proprietário
+#   NVIDIA legada (GT 730 do home lab)     -> pkgs_gpu_base (nouveau); 470xx é manual
+#   Intel / VM                             -> pkgs_gpu_base (mesa)
+gpu_nvidia_proprietario: false   # true instala o driver atual (só GPU moderna)
+
+pkgs_gpu_base:
+  - mesa
+
+pkgs_gpu_amd:
   - mesa
   - vulkan-radeon            # RADV
   - lib32-vulkan-radeon      # exige [multilib] (habilitado na role base)
+
+pkgs_gpu_nvidia_proprietario:
+  - nvidia
+  - nvidia-utils
+  - lib32-nvidia-utils
 
 # Áudio: PipeWire
 pkgs_audio:

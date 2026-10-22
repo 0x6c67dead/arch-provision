@@ -29,7 +29,7 @@ arch-provision/
 │   ├── site.yml              # orquestra as roles (com tags)
 │   └── roles/
 │       ├── base/       # multilib, pacotes essenciais, locale, timezone, keymap
-│       ├── gpu/        # mesa + vulkan-radeon (RADV) + lib32 (driver amdgpu)
+│       ├── gpu/        # detecta AMD/NVIDIA/Intel/VM (lspci) e instala a stack certa
 │       ├── audio/      # PipeWire completo
 │       ├── bluetooth/  # bluez + serviço
 │       ├── gui/        # Hyprland e stack de sessão + fontes

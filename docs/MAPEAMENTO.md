@@ -19,6 +19,12 @@ do pacman estão em `docs/raw/` (127 pacotes nativos explícitos, 15 do AUR expl
 (precisa do repo `[multilib]`, habilitado na role base) + `gamescope`.
 `linux-firmware-nvidia` está instalado mas **não há NVIDIA** — resíduo inofensivo.
 
+**A role gpu é adaptativa** (útil pro home lab, que tem uma NVIDIA GT 730): ela
+detecta o hardware via `lspci` e instala `mesa`+RADV para AMD, só `mesa` para
+Intel/VM, e para NVIDIA usa nouveau — com trava explícita contra o driver
+proprietário atual em placas legadas (GT 730 é Kepler/Fermi, não suportada;
+alternativa manual: `nvidia-470xx-dkms` do AUR).
+
 ## Sistema
 
 - **Boot:** UEFI + GRUB, Secure Boot desativado, TPM2 presente
