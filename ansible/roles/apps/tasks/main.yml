@@ -1,0 +1,5 @@
+---
+- name: Instala aplicativos
+  community.general.pacman:
+    name: '{{ pkgs_apps }}'
+    state: present

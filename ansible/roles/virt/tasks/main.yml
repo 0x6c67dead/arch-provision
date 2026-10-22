@@ -1,0 +1,23 @@
+---
+# docker, qemu/libvirt, zerotier habilitados; ufw e mariadb ficam desligados
+# (fidelidade à máquina de referência).
+
+- name: Instala virtualização/containers/rede
+  community.general.pacman:
+    name: '{{ pkgs_virt }}'
+    state: present
+
+- name: Habilita serviços de virtualização e VPN
+  ansible.builtin.service:
+    name: '{{ item }}'
+    enabled: true
+  loop:
+    - docker
+    - libvirtd
+    - zerotier-one
+
+- name: Adiciona usuário aos grupos de acesso (relogin p/ valer)
+  ansible.builtin.user:
+    name: '{{ provision_user }}'
+    groups: docker,libvirt,wireshark,kvm,video,input,audio
+    append: true

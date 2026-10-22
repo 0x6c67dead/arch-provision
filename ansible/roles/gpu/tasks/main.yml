@@ -1,0 +1,9 @@
+---
+# APU AMD Barcelo (Ryzen 7 5825U): driver amdgpu já vem no kernel;
+# aqui entram userspace mesa + RADV (Vulkan) e lib32 para jogos/Steam.
+# Requer [multilib], habilitado na role base.
+
+- name: Instala stack gráfica AMD (mesa + Vulkan RADV)
+  community.general.pacman:
+    name: '{{ pkgs_gpu }}'
+    state: present

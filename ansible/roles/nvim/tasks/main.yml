@@ -1,0 +1,14 @@
+---
+# A config do Neovim tem repositório próprio (single source of truth):
+# https://github.com/0x6c67dead/nvim-config
+# Clona em ~/.config/nvim; se houver mudanças locais não commitadas o update
+# falha de propósito (não queremos sobrescrever trabalho não salvo).
+
+- name: Clona/atualiza a config do Neovim
+  become: true
+  become_user: '{{ provision_user }}'
+  ansible.builtin.git:
+    repo: '{{ nvim_repo }}'
+    dest: '/home/{{ provision_user }}/.config/nvim'
+    version: main
+    update: false

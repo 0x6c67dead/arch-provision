@@ -1,0 +1,18 @@
+---
+- name: Provisiona o Arch Linux pessoal (Ryzen 7 5825U / Hyprland)
+  hosts: localhost
+  connection: local
+  become: true
+
+  roles:
+    - { role: base,      tags: [base] }
+    - { role: gpu,       tags: [gpu, hardware] }
+    - { role: audio,     tags: [audio, hardware] }
+    - { role: bluetooth, tags: [bluetooth, hardware] }
+    - { role: gui,       tags: [gui] }
+    - { role: dev,       tags: [dev] }
+    - { role: virt,      tags: [virt] }
+    - { role: security,  tags: [security] }
+    - { role: apps,      tags: [apps] }
+    - { role: dotfiles,  tags: [dotfiles] }
+    - { role: nvim,      tags: [nvim] }

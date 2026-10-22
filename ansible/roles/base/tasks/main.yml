@@ -1,0 +1,47 @@
+---
+# Base do sistema: multilib, pacotes essenciais, locale, timezone e keymap.
+
+- name: Habilita [multilib] no pacman.conf (exigido pelos pacotes lib32- da GPU)
+  ansible.builtin.replace:
+    path: /etc/pacman.conf
+    regexp: '#\[multilib\]\n#Include = /etc/pacman.d/mirrorlist'
+    replace: '[multilib]\nInclude = /etc/pacman.d/mirrorlist'
+
+- name: Instala pacotes base e CLI
+  community.general.pacman:
+    name: '{{ pkgs_base + pkgs_cli }}'
+    state: present
+    update_cache: true
+
+- name: Define timezone
+  community.general.timezone:
+    name: '{{ timezone }}'
+
+- name: locale.conf
+  ansible.builtin.copy:
+    dest: /etc/locale.conf
+    content: |
+      LANG={{ locale }}
+    backup: true
+
+- name: Ativa pt_BR.UTF-8 no locale.gen
+  ansible.builtin.lineinfile:
+    path: /etc/locale.gen
+    regexp: '^#?\s*pt_BR.UTF-8 UTF-8'
+    line: pt_BR.UTF-8 UTF-8
+  register: locale_gen
+
+- name: Gera locales
+  ansible.builtin.command: locale-gen
+  when: locale_gen.changed
+
+- name: Keymap do console
+  ansible.builtin.copy:
+    dest: /etc/vconsole.conf
+    content: |
+      KEYMAP={{ keymap }}
+
+- name: NetworkManager habilitado
+  ansible.builtin.service:
+    name: NetworkManager
+    enabled: true

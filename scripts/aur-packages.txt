@@ -1,0 +1,23 @@
+# Pacotes do AUR — instalados por scripts/install-aur.sh (make aur).
+# Um por linha; linhas com # são ignoradas.
+# NOTA: yay em si é instalado pelo 00-bootstrap.sh; variantes -debug e
+# dependências (python-clickgen etc.) não são listadas de propósito.
+
+# IA / ferramentas de agente
+antigravity
+claude-code
+z-code-bin
+
+# Segurança / pentest
+burpsuite
+ghidra-git
+dirb
+seclists
+
+# Dev / API
+insomnia
+wrk
+
+# Visual
+bibata-cursor-theme
+terminus-font-ttf

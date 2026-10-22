@@ -1,0 +1,10 @@
+---
+# Stack Hyprland + fontes. As configs ficam na role dotfiles.
+# NOTA: sddm é instalado mas NÃO habilitado — o login atual é manual:
+# TTY -> digitar "Hyprland". Para usar display manager:
+#   sudo systemctl enable sddm
+
+- name: Instala stack gráfica Hyprland e utilitários de sessão
+  community.general.pacman:
+    name: '{{ pkgs_gui + pkgs_fonts }}'
+    state: present

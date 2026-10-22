@@ -1,0 +1,175 @@
+---
+# FONTE DA VERDADE do provisionamento — snapshot de 2026-10-22.
+# Depois de instalar/remover algo na máquina, atualize aqui (e rode `make snapshot`
+# para re-exportar as listas cruas em docs/raw/).
+
+provision_user: 0x6c67dead
+timezone: America/Recife
+locale: pt_BR.UTF-8
+keymap: br-abnt2
+
+nvim_repo: https://github.com/0x6c67dead/nvim-config.git
+
+# Sistema: kernel, boot, rede e utilitários de terminal
+pkgs_base:
+  - base
+  - linux
+  - linux-headers
+  - linux-firmware
+  - grub
+  - efibootmgr
+  - sudo
+  - vim
+  - nano
+  - man-db
+  - less
+  - git
+  - wget
+  - github-cli
+  - pacman-contrib
+  - networkmanager
+
+pkgs_cli:
+  - 7zip
+  - zip
+  - unzip
+  - rsync
+  - tree
+  - fd
+  - ripgrep
+  - fzf
+  - htop
+  - lsof
+  - tmux
+  - fastfetch
+  - glow
+  - bind          # dig/nslookup
+  - whois
+  - iw
+  - openbsd-netcat
+  - speedtest-cli
+
+# GPU: APU AMD Barcelo (Ryzen 7 5825U) — driver amdgpu em kernel
+pkgs_gpu:
+  - mesa
+  - vulkan-radeon            # RADV
+  - lib32-vulkan-radeon      # exige [multilib] (habilitado na role base)
+
+# Áudio: PipeWire
+pkgs_audio:
+  - pipewire
+  - pipewire-alsa
+  - pipewire-pulse
+  - wireplumber
+  - pulseaudio-alsa
+  - alsa-utils
+  - alsa-plugins
+
+pkgs_bluetooth:
+  - bluez
+  - bluez-utils
+
+# Stack Hyprland + utilitários de sessão
+pkgs_gui:
+  - hyprland
+  - hyprpaper
+  - waybar
+  - wofi
+  - dunst
+  - kitty
+  - thunar
+  - thunar-archive-plugin
+  - thunar-volman
+  - tumbler
+  - gvfs
+  - xdg-desktop-portal-hyprland
+  - xdg-desktop-portal-gtk
+  - polkit-kde-agent
+  - sddm          # instalado mas NÃO habilitado (login via TTY -> Hyprland)
+  - grim
+  - slurp
+  - wl-clipboard
+  - brightnessctl
+  - playerctl
+  - pavucontrol
+  - wev
+  - imagemagick
+
+pkgs_fonts:
+  - ttf-dejavu
+  - ttf-jetbrains-mono
+  - ttf-jetbrains-mono-nerd
+  - ttf-nerd-fonts-symbols
+  - noto-fonts-emoji
+  - woff2-font-awesome
+
+# Linguagens, compiladores, LSPs
+# (go e rust hoje são dependências na máquina de referência; aqui viram
+#  explícitos de propósito para sobreviverem a limpezas de órfãos)
+pkgs_dev:
+  - base-devel
+  - ansible
+  - neovim
+  - cmake
+  - nasm
+  - gdb
+  - strace
+  - python-pip
+  - pyright
+  - tree-sitter-cli
+  - bash-language-server
+  - typescript-language-server
+  - maven
+  - jdk-openjdk    # Java 26 (jdtls do nvim usa via Mason, maven puxa o JDK)
+  - rust
+  - go
+  - nvm            # node é instalado fora: nvm install 22
+  - nodejs-lts-iron
+  - npm
+
+# Virtualização, containers, rede
+pkgs_virt:
+  - docker
+  - docker-compose
+  - qemu-full
+  - libvirt
+  - virt-manager
+  - dnsmasq
+  - vde2
+  - v4l2loopback-dkms   # câmera virtual p/ OBS
+  - zerotier-one
+  - ufw                 # instalado, mas fica DISABLED (como na referência)
+
+# Segurança / pentest (nativos; os do AUR estão em scripts/aur-packages.txt)
+pkgs_security:
+  - nmap
+  - wireshark-qt
+  - gobuster
+  - proxychains-ng
+  - tor                # serviço não habilitado
+  - freerdp
+  - checksec
+  - pwndbg
+  - mariadb            # serviço fica DISABLED (uso pontual, ex: treino SQLi)
+
+# Aplicativos
+pkgs_apps:
+  - chromium
+  - firefox
+  - code              # VS Code OSS
+  - awww
+  - obs-studio
+  - openrgb
+  - libratbag
+  - piper
+  - libreoffice-fresh
+  - zathura
+  - zathura-pdf-mupdf
+  - mpv
+  - gamescope
+  - prismlauncher    # Minecraft
+  - linuxconsole
+  - gnome-keyring
+  - seahorse
+  - fuse2            # AppImages (Anytype)
+  - sysfsutils

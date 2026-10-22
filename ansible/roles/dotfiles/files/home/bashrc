@@ -1,0 +1,41 @@
+#
+# ~/.bashrc
+#
+
+if [ -z "$TMUX" ];then
+  tmux
+fi
+
+export LS_COLORS="di=36:ex=32:ln=35:su=30;41:sg=30;45:fi=37"
+
+# If not running interactively, don't do anything
+[[ $- != *i* ]] && return
+[ -f /usr/share/fzf/key-bindings.bash ] && source /usr/share/fzf/key-bindings.bash
+
+HISTSIZE=10000
+HISTFILESIZE=20000
+HISTCONTROL=ignoreboth
+shopt -s histappend
+
+# navegação
+alias ..='cd ..'
+alias ...='cd ../..'
+
+# ls melhorado
+alias l='ls -CF'
+alias la='ls -A'
+alias ll='ls -lah'
+
+stty -ixon
+
+alias ls='ls --color=auto'
+alias grep='grep --color=auto'
+bind -x '"\C-l": clear'
+
+PS1='\w\$ '
+
+export NVM_DIR="$HOME/.nvm"
+
+[ -s "/usr/share/nvm/nvm.sh" ] && \. "/usr/share/nvm/nvm.sh"
+# kimi-code
+export PATH="/home/0x6c67dead/.kimi-code/bin:$PATH"

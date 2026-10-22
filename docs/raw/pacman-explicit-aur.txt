@@ -1,0 +1,15 @@
+antigravity
+bibata-cursor-theme
+burpsuite
+claude-code
+dirb
+ghidra-git
+insomnia
+seclists
+swww-debug
+terminus-font-ttf
+wrk
+wrk-debug
+yay
+yay-debug
+z-code-bin

@@ -1,0 +1,9 @@
+---
+# Ferramentas nativas de segurança/pentest. As do AUR (burpsuite, ghidra-git,
+# dirb, seclists, wrk) ficam em scripts/aur-packages.txt.
+# tor e mariadb ficam instalados com serviço DESLIGADO, como na referência.
+
+- name: Instala ferramentas de segurança
+  community.general.pacman:
+    name: '{{ pkgs_security }}'
+    state: present

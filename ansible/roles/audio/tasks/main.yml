@@ -1,0 +1,9 @@
+---
+# PipeWire substituiu PulseAudio; os serviços de usuário (pipewire,
+# wireplumber, pipewire-pulse) são ativados por socket no primeiro login —
+# não há serviço de sistema para habilitar.
+
+- name: Instala stack de áudio PipeWire
+  community.general.pacman:
+    name: '{{ pkgs_audio }}'
+    state: present

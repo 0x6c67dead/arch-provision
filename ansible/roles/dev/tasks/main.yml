@@ -1,0 +1,8 @@
+---
+# Linguagens, compiladores e LSPs. Pacotes AUR de dev (insomnia, ghidra...)
+# ficam em scripts/aur-packages.txt. Node via nvm é manual (nvm install 22).
+
+- name: Instala ferramentas de desenvolvimento
+  community.general.pacman:
+    name: '{{ pkgs_dev }}'
+    state: present

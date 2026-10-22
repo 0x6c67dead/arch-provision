@@ -1,0 +1,39 @@
+---
+# Deploy das configs pessoais. Origem: roles/dotfiles/files/ (copiadas da
+# máquina de referência — atualize com `make snapshot`).
+# waybar, wofi e dunst usam configuração DEFAULT (nada a versionar).
+
+- name: Cria diretórios de destino
+  ansible.builtin.file:
+    path: '{{ item }}'
+    state: directory
+    owner: '{{ provision_user }}'
+    group: '{{ provision_user }}'
+    mode: '0755'
+  loop:
+    - '/home/{{ provision_user }}/.config/hypr'
+    - '/home/{{ provision_user }}/.config/kitty'
+    - '/home/{{ provision_user }}/Imagens/Wallpapers'
+
+- name: Copia configs
+  ansible.builtin.copy:
+    src: '{{ item.src }}'
+    dest: '{{ item.dest }}'
+    owner: '{{ provision_user }}'
+    group: '{{ provision_user }}'
+    mode: '0644'
+    backup: true
+  loop:
+    - { src: hypr/hyprland.conf,  dest: '/home/{{ provision_user }}/.config/hypr/hyprland.conf' }
+    - { src: kitty/kitty.conf,    dest: '/home/{{ provision_user }}/.config/kitty/kitty.conf' }
+    - { src: kitty/current-theme.conf, dest: '/home/{{ provision_user }}/.config/kitty/current-theme.conf' }
+    - { src: home/bashrc,         dest: '/home/{{ provision_user }}/.bashrc' }
+    - { src: home/gitconfig,      dest: '/home/{{ provision_user }}/.gitconfig' }
+
+- name: Copia wallpapers (referenciados pela hyprland.conf)
+  ansible.builtin.copy:
+    src: wallpapers/
+    dest: '/home/{{ provision_user }}/Imagens/Wallpapers/'
+    owner: '{{ provision_user }}'
+    group: '{{ provision_user }}'
+    mode: '0644'

@@ -1,0 +1,10 @@
+---
+- name: Instala stack bluetooth
+  community.general.pacman:
+    name: '{{ pkgs_bluetooth }}'
+    state: present
+
+- name: Habilita serviço bluetooth
+  ansible.builtin.service:
+    name: bluetooth
+    enabled: true

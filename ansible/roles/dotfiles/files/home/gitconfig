@@ -1,0 +1,5 @@
+[user]
+	name = 0x6c67dead
+	email = guilherme.liratsouza@gmail.com
+[init]
+	defaultBranch = main
