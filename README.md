@@ -19,6 +19,7 @@ arch-provision/
 ├── scripts/
 │   ├── 00-bootstrap.sh       # Arch limpa → ansible + yay
 │   ├── install-aur.sh        # pacotes AUR (fora do ansible, veja por quê abaixo)
+│   ├── verify.sh             # checklist PASS/FAIL pós-provisionamento (VM ou restore)
 │   ├── aur-packages.txt      # lista dos pacotes AUR
 │   └── snapshot.sh           # re-mapeia a máquina e atualiza este repo
 ├── ansible/
