@@ -1,7 +1,6 @@
 ---
 - name: Provisiona o Arch Linux pessoal (Ryzen 7 5825U / Hyprland)
-  hosts: localhost
-  connection: local
+  hosts: all
   become: true
 
   roles:
