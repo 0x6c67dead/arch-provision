@@ -15,6 +15,9 @@
     - '/home/{{ provision_user }}/.config/kitty'
     - '/home/{{ provision_user }}/.config/waybar'
     - '/home/{{ provision_user }}/Imagens/Wallpapers'
+    - '/home/{{ provision_user }}/Downloads'
+    - '/home/{{ provision_user }}/Documents'
+    - '/home/{{ provision_user }}/Videos'
 
 - name: Copia configs
   ansible.builtin.copy:
