@@ -142,7 +142,7 @@ pkgs_dev:
   - rust
   - go
   - nvm            # node é instalado fora: nvm install 22
-  - nodejs-lts-iron
+  - nodejs-lts-jod # LTS atual nos repos (Node 22) — nome do pacote muda por codename
   - npm
 
 # Virtualização, containers, rede
