@@ -29,6 +29,7 @@
     backup: true
   loop:
     - { src: hypr/hyprland.conf,  dest: '/home/{{ provision_user }}/.config/hypr/hyprland.conf' }
+    - { src: hypr/hyprland.lua,   dest: '/home/{{ provision_user }}/.config/hypr/hyprland.lua' }
     - { src: kitty/kitty.conf,    dest: '/home/{{ provision_user }}/.config/kitty/kitty.conf' }
     - { src: kitty/current-theme.conf, dest: '/home/{{ provision_user }}/.config/kitty/current-theme.conf' }
     - { src: waybar/config.jsonc, dest: '/home/{{ provision_user }}/.config/waybar/config.jsonc' }
