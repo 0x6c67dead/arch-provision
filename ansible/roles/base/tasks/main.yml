@@ -7,11 +7,15 @@
     regexp: '#\[multilib\]\n#Include = /etc/pacman.d/mirrorlist'
     replace: '[multilib]\nInclude = /etc/pacman.d/mirrorlist'
 
+- name: Atualiza o sistema por completo (Arch não suporta partial upgrade)
+  community.general.pacman:
+    update_cache: true
+    upgrade: true
+
 - name: Instala pacotes base e CLI
   community.general.pacman:
     name: '{{ pkgs_base + pkgs_cli }}'
     state: present
-    update_cache: true
 
 - name: Define timezone
   community.general.timezone:
