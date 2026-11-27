@@ -11,8 +11,8 @@
     - { role: bluetooth, tags: [bluetooth, hardware] }
     - { role: gui,       tags: [gui] }
     - { role: dev,       tags: [dev] }
-    - { role: virt,      tags: [virt] }
     - { role: security,  tags: [security] }
+    - { role: virt,      tags: [virt] }
     - { role: apps,      tags: [apps] }
     - { role: dotfiles,  tags: [dotfiles] }
     - { role: ssh,       tags: [ssh] }
