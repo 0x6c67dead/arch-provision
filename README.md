@@ -8,8 +8,9 @@ reconstruir tudo igual. Snapshot de referência: **2026-10-22**.
 - **GUI:** Hyprland (Wayland) + kitty + waybar + wofi + dunst + hyprpaper, layout `master`, login via TTY
 - **Neovim:** vem do repo próprio https://github.com/0x6c67dead/nvim-config
 
-O mapeamento completo da máquina está em [`docs/MAPEAMENTO.md`](docs/MAPEAMENTO.md) e o
-runbook de reconstrução em [`docs/RESTORE.md`](docs/RESTORE.md).
+O mapeamento completo da máquina está em [`docs/MAPEAMENTO.md`](docs/MAPEAMENTO.md), o
+runbook de reconstrução em [`docs/RESTORE.md`](docs/RESTORE.md) e problemas reais já
+encontrados (com solução) em [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md).
 
 ## Estrutura
 
